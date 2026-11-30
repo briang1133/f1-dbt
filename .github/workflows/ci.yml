@@ -128,8 +128,8 @@ jobs:
               echo '```text' >> "$GITHUB_STEP_SUMMARY"
               echo "$MODIFIED" >> "$GITHUB_STEP_SUMMARY"
               echo '```' >> "$GITHUB_STEP_SUMMARY"
-              echo "Running Slim CI for modified subgraph (+state:modified+)..."
-              dbt build --select +state:modified+ --state ./prod-manifest --target ci --static-analysis strict
+              echo "Running Slim CI for modified subgraph (@state:modified)..."
+              dbt build --select @state:modified --state ./prod-manifest --target ci --static-analysis strict
               echo "full_build=false" >> "$GITHUB_OUTPUT"
             else
               echo "No dbt models modified compared to main — skipping full dbt build." >> "$GITHUB_STEP_SUMMARY"

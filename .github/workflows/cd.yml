@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every Monday at 12:00 UTC (morning after Sunday Grands Prix)
-    - cron: "0 12 * * 1"
+    # Every Monday at 12:43 UTC (off :00 to avoid GitHub Actions top-of-hour queue drops)
+    - cron: "43 12 * * 1"
   workflow_dispatch:
     inputs:
       years:

@@ -71,7 +71,7 @@ Learning modern **dbt v2 (Fusion engine)** with **DuckDB / MotherDuck**, **dbt S
 ## Workflow & CI/CD
 
 - **CI ([ci.yml](.github/workflows/ci.yml)) — Slim CI on Pull Requests**: Downloads the latest `prod-manifest` artifact from `main` and runs `dbt build --select +state:modified+ --state ./prod-manifest --target ci --static-analysis strict`, `dbt lint`, `dct validate`, and `dct exposures --check`.
-- **CD ([cd.yml](.github/workflows/cd.yml)) — MotherDuck Prod + Evidence.dev**: Runs on every merge to `main`, every **Monday at 12:00 UTC** (post-race refresh), or manual trigger:
+- **CD ([cd.yml](.github/workflows/cd.yml)) — MotherDuck Prod + Evidence.dev**: Runs on every merge to `main`, every **Monday at 12:43 UTC** (post-race refresh), or manual trigger:
   1. Incrementally ingests newly completed races into **MotherDuck (`md:f1_prod`)**.
   2. Runs `dbt build --target prod --static-analysis strict` against MotherDuck and publishes `prod-manifest` for PR Slim CI.
   3. Extracts production data and builds the static **Evidence.dev** Race Winner Reports bundle (`evidence-race-reports` artifact).
