@@ -54,10 +54,10 @@ where session_key = 11420 and finish_position = 3
 **Date:** <Value data={vegas_winner} column=race_date /> · **Circuit:** Las Vegas Strip Circuit · **Winner:** **<Value data={vegas_winner} column=driver_full_name />** (<Value data={vegas_winner} column=team_name />)
 
 <Grid cols=4>
-  <BigValue data={vegas_winner} value=winning_margin_seconds fmt="0.000's'" title="Winning Margin vs P2" />
-  <BigValue data={vegas_winner} value=winner_vs_p2_pit_lane_s fmt="+0.00's';-0.00's'" title="Pit Lane Time vs P2" />
-  <BigValue data={vegas_winner} value=s1_s2_combined_delta_s fmt="+0.000's';-0.000's'" title="S1 + S2 Edge vs P2 / Lap" />
-  <BigValue data={vegas_winner} value=winner_vs_p2_s3_s fmt="+0.000's';-0.000's'" title="S3 Trade-Off vs P2 / Lap" />
+  <BigValue data={vegas_winner} value=winning_margin_seconds fmt='0.000"s"' title="Winning Margin vs P2" />
+  <BigValue data={vegas_winner} value=winner_vs_p2_pit_lane_s fmt='+0.00"s";-0.00"s";0.00"s"' title="Pit Lane Time vs P2" />
+  <BigValue data={vegas_winner} value=s1_s2_combined_delta_s fmt='+0.000"s";-0.000"s";0.000"s"' title="S1 + S2 Edge vs P2 / Lap" />
+  <BigValue data={vegas_winner} value=winner_vs_p2_s3_s fmt='+0.000"s";-0.000"s";0.000"s"' title="S3 Trade-Off vs P2 / Lap" />
 </Grid>
 
 ## Executive Summary: Three Reasons Max Verstappen Won Las Vegas 2026
@@ -74,7 +74,7 @@ On paper, this was a razor-thin **<Value data={vegas_winner} column=winning_marg
 
 ```sql vegas_pit_comparison
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     team_name,
     finish_position,
     avg_stop_duration_seconds as stationary_stop_s,
@@ -116,21 +116,21 @@ Positive values mean the rival was **slower** than Verstappen in that sector; ne
 
 ```sql vegas_sector_deltas
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     'Sector 1' as sector,
     delta_vs_winner_s1_s as delta_vs_ver_s
 from f1_duckdb.race_breakdown
 where session_key = 11420 and finish_position between 2 and 5
 union all
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     'Sector 2' as sector,
     delta_vs_winner_s2_s as delta_vs_ver_s
 from f1_duckdb.race_breakdown
 where session_key = 11420 and finish_position between 2 and 5
 union all
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     'Sector 3 (Strip)' as sector,
     delta_vs_winner_s3_s as delta_vs_ver_s
 from f1_duckdb.race_breakdown
@@ -139,7 +139,7 @@ where session_key = 11420 and finish_position between 2 and 5
 
 ```sql vegas_speed_trap
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     max_speed_trap_kph as top_speed_kph,
     finish_position
 from f1_duckdb.race_breakdown
