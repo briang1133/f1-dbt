@@ -59,9 +59,9 @@ where session_key = ${params.session_key} and finish_position = 2
 
 <Grid cols=4>
   <BigValue data={race_winner} value=driver_full_name title="Race Winner" />
-  <BigValue data={race_winner} value=winning_margin_seconds fmt="0.000's'" title="Winning Margin vs P2" />
-  <BigValue data={race_winner} value=winner_vs_p2_avg_lap_s fmt="+0.000's';-0.000's'" title="Clean Lap Delta vs P2" />
-  <BigValue data={race_winner} value=winner_vs_p2_pit_lane_s fmt="+0.00's';-0.00's'" title="Pit Lane Delta vs P2" />
+  <BigValue data={race_winner} value=winning_margin_seconds fmt='0.000"s"' title="Winning Margin vs P2" />
+  <BigValue data={race_winner} value=winner_vs_p2_avg_lap_s fmt='+0.000"s";-0.000"s";0.000"s"' title="Clean Lap Delta vs P2" />
+  <BigValue data={race_winner} value=winner_vs_p2_pit_lane_s fmt='+0.00"s";-0.00"s";0.00"s"' title="Pit Lane Delta vs P2" />
 </Grid>
 
 **<Value data={race_winner} column=driver_full_name />** (<Value data={race_winner} column=team_name />) won on a **<Value data={race_winner} column=tyre_strategy />** strategy, finishing **<Value data={race_winner} column=winning_margin_seconds fmt="0.000" />s** ahead of **<Value data={race_p2} column=driver_full_name />** (<Value data={race_p2} column=team_name />, **<Value data={race_p2} column=tyre_strategy />**).
@@ -72,21 +72,21 @@ where session_key = ${params.session_key} and finish_position = 2
 
 ```sql sector_deltas
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     'Sector 1' as sector,
     delta_vs_winner_s1_s as delta_vs_winner_s
 from f1_duckdb.race_breakdown
 where session_key = ${params.session_key} and finish_position between 2 and 5
 union all
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     'Sector 2' as sector,
     delta_vs_winner_s2_s as delta_vs_winner_s
 from f1_duckdb.race_breakdown
 where session_key = ${params.session_key} and finish_position between 2 and 5
 union all
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     'Sector 3' as sector,
     delta_vs_winner_s3_s as delta_vs_winner_s
 from f1_duckdb.race_breakdown
@@ -95,7 +95,7 @@ where session_key = ${params.session_key} and finish_position between 2 and 5
 
 ```sql top6_pits
 select
-    driver_acronym || ' (P' || cast(finish_position as varchar) || ')' as driver,
+    driver_acronym || ' P' || cast(cast(finish_position as integer) as varchar) as driver,
     avg_stop_duration_seconds as stationary_stop_s,
     total_pit_lane_seconds as total_pit_lane_s,
     finish_position

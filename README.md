@@ -3,6 +3,7 @@
 Learning modern **dbt v2 (Fusion engine)** with **DuckDB / MotherDuck**, **dbt Semantic Models**, **dbt Charts**, **MetricFlow**, and **Evidence.dev** using public Formula 1 race data from the [OpenF1 API](https://openf1.org/), focused on analyzing F1 racing teams (pit crew execution, tire strategy, driver lineups, and championship pace).
 
 - **Live Race Winner Reports (GitHub Pages)**: https://briang1133.github.io/f1-dbt/
+- **Featured 2026 Qatar GP Winner Breakdown**: https://briang1133.github.io/f1-dbt/races/qatar-2026
 - **Featured 2026 Las Vegas GP Winner Breakdown**: https://briang1133.github.io/f1-dbt/races/las-vegas-2026
 
 ## Prerequisites
@@ -66,7 +67,7 @@ Learning modern **dbt v2 (Fusion engine)** with **DuckDB / MotherDuck**, **dbt S
 - **Snapshots (`snapshots/snp_driver_team_rosters.yml`)**: YAML-defined Type-2 SCD snapshot tracking driver-to-team swaps.
 - **dbt Charts (`charts/`)**: Declarative YAML dashboards (`f1_team_strategy.yml` + dark `neon` variant) wired into the dbt DAG via `dct exposures` (`models/dbt_charts/exposures.yml`).
 - **MetricFlow BI Explorer (`bi/`)**: Local open-source MetricFlow + Streamlit app with no-code dimension filters and saved-query YAML export.
-- **Evidence.dev Race Reports (`reports/`)**: Open-source Evidence v40 + DuckDB reports with the flagship 2026 Las Vegas Winner Breakdown and a reusable `[session_key]` template covering all 45 races.
+- **Evidence.dev Race Reports (`reports/`)**: Open-source Evidence v40 + DuckDB reports with flagship 2026 Qatar & Las Vegas Winner Breakdowns and a reusable `[session_key]` template covering all 46 completed races.
 
 ## Workflow & CI/CD
 
